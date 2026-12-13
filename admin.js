@@ -32,7 +32,7 @@
       if (!d.exists) throw new Error("not-admin");
       $("loginBox").hidden = true; $("panel").hidden = false;
       $("who").textContent = (u.email || "").replace(DOMAIN, "");
-      loadProducts(); loadOrders(); loadSettings();
+      loadProducts(); loadOrders();
     }).catch(function () {
       say("loginMsg", "هذا الحساب لا يملك صلاحية الأدمن", false);
       auth.signOut();
@@ -42,7 +42,7 @@
   document.querySelectorAll(".tabs button").forEach(function (b) {
     b.onclick = function () {
       document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
-      ["tProducts", "tOrders", "tSettings"].forEach(function (t) { $(t).hidden = t !== b.dataset.tab; });
+      ["tProducts", "tOrders"].forEach(function (t) { $(t).hidden = t !== b.dataset.tab; });
     };
   });
 
@@ -132,18 +132,4 @@
     if (id && confirm("حذف الطلب؟")) db.collection("orders").doc(id).delete().then(loadOrders);
   };
 
-  /* ---------- الإعدادات: رقم واتساب الطلبات فقط ---------- */
-  function loadSettings() {
-    $("sWa").value = window.SITE.whatsappNumber;
-    db.collection("settings").doc("site").get().then(function (d) {
-      if (d.exists && d.data().whatsappNumber) $("sWa").value = d.data().whatsappNumber;
-    });
-  }
-  $("btnSet").onclick = function () {
-    var wa = $("sWa").value.replace(/\D/g, "");
-    if (!wa) return say("sMsg", "اكتب رقم واتساب صحيحاً", false);
-    db.collection("settings").doc("site").set({ whatsappNumber: wa })
-      .then(function () { say("sMsg", "تم الحفظ", true); })
-      .catch(function (e) { say("sMsg", "فشل الحفظ: " + e.code, false); });
-  };
 })();

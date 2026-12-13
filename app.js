@@ -256,9 +256,10 @@
     });
 
     /* ---------- الروابط ---------- */
-    $("lnkWhats").href = wa;
     $("fWhats").href = "https://wa.me/" + (S.devWhatsapp || S.whatsappNumber);
-    $("fWhats2").href = "https://wa.me/" + S.whatsapp2;
+    var fmtNum = function (n) { return "+" + n.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4"); };
+    $("wa1").href = "https://wa.me/" + S.whatsappNumber; $("wa1n").textContent = fmtNum(S.whatsappNumber);
+    $("wa2").href = "https://wa.me/" + S.whatsapp2; $("wa2n").textContent = fmtNum(S.whatsapp2);
     if (S.devName) $("devName").textContent = S.devName;
     $("supportNum").textContent = S.supportText;
     $("supportNum").href = "tel:" + S.supportText.replace(/\s/g, "");
@@ -281,6 +282,7 @@
 
     /* ---------- نوافذ ---------- */
     function open(m) { m.hidden = false; document.body.classList.add("lock"); }
+    $("lnkWhats").addEventListener("click", function () { open($("waModal")); });
     function closeAll() {
       document.querySelectorAll(".overlay").forEach(function (o) { o.hidden = true; });
       document.body.classList.remove("lock");
