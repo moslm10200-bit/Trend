@@ -1,0 +1,15 @@
+// Firebase Console → Firestore Database → Rules (الصق وانشر)
+// الأدمن = أي مستخدم يوجد له مستند في المجموعة admins باسم الـ UID الخاص به.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{uid}   { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
+    match /products/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id}  { allow read: if true; allow write: if isAdmin() && request.resource.data.keys().hasOnly(['whatsappNumber']); }
+    match /orders/{id}    { allow create: if true; allow read, update, delete: if isAdmin(); }
+  }
+}
