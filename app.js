@@ -257,10 +257,9 @@
 
     /* ---------- الروابط ---------- */
     $("fWhats").href = "https://wa.me/" + (S.devWhatsapp || S.whatsappNumber);
-    var fmtNum = function (n) { return "+" + n.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4"); };
-    $("wa1").href = "https://wa.me/" + S.whatsappNumber; $("wa1n").textContent = fmtNum(S.whatsappNumber);
-    $("wa2").href = "https://wa.me/" + S.whatsapp2; $("wa2n").textContent = fmtNum(S.whatsapp2);
+    $("lnkWhats").href = wa;
     if (S.devName) $("devName").textContent = S.devName;
+    $("lnkWhats").href = wa;
     $("supportNum").textContent = S.supportText;
     $("supportNum").href = "tel:" + S.supportText.replace(/\s/g, "");
     $("yr").textContent = new Date().getFullYear();
@@ -282,7 +281,6 @@
 
     /* ---------- نوافذ ---------- */
     function open(m) { m.hidden = false; document.body.classList.add("lock"); }
-    $("lnkWhats").addEventListener("click", function () { open($("waModal")); });
     function closeAll() {
       document.querySelectorAll(".overlay").forEach(function (o) { o.hidden = true; });
       document.body.classList.remove("lock");
@@ -301,9 +299,9 @@
 
     /* ---------- السلة ---------- */
     var cart = [];
-    try { cart = JSON.parse(localStorage.getItem("alsakb_cart") || "[]"); } catch (e) {}
+    try { cart = JSON.parse(localStorage.getItem("pasha_cart") || "[]"); } catch (e) {}
     cart = cart.filter(function (c) { return byId(c.id); });
-    function save() { try { localStorage.setItem("alsakb_cart", JSON.stringify(cart)); } catch (e) {} }
+    function save() { try { localStorage.setItem("pasha_cart", JSON.stringify(cart)); } catch (e) {} }
     function add(id) {
       var it = cart.filter(function (c) { return c.id === +id; })[0];
       if (it) it.q++; else cart.push({ id: +id, q: 1 });
@@ -333,7 +331,7 @@
     });
     $("btnOrder").addEventListener("click", function () {
       var lines = cart.map(function (c) { var p = byId(c.id); return "• " + p.name + " × " + c.q; });
-      var msg = "مرحباً السكب، أرغب بطلب:\n" + lines.join("\n");
+      var msg = "مرحباً الباشا ترند، أرغب بطلب:\n" + lines.join("\n");
       if (window.FirebaseAdapter && FirebaseAdapter.enabled()) {
         FirebaseAdapter.saveOrder({ items: cart.map(function (c) { var p = byId(c.id); return { id: c.id, name: p.name, q: c.q }; }), status: "new" });
       }

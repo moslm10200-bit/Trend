@@ -1,4 +1,4 @@
-/* admin.js — لوحة أدمن السكب (Firebase Auth باسم مستخدم + التحقق من الصلاحية عبر Firestore) */
+/* admin.js — لوحة أدمن الباشا ترند (Firebase Auth باسم مستخدم + التحقق من الصلاحية عبر Firestore) */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };

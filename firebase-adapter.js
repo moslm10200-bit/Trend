@@ -1,7 +1,6 @@
 /* ==========================================================
    firebase-adapter.js — يربط الموقع بـ Firestore (اختياري)
    عند التفعيل:
-     • المستند   settings/site   → رقم واتساب الطلب فقط (whatsappNumber)
      • المجموعة  products        → تستبدل قائمة المنتجات (نفس حقول products.js)
      • المجموعة  orders          → يُحفظ فيها كل طلب يُرسل عبر واتساب
    عند التعطيل أو حدوث أي خطأ: يُستخدم products.js كما هو.
@@ -46,7 +45,6 @@
         db.collection("settings").doc("site").get(),
         db.collection("products").orderBy("id").get()
       ]).then(function (r) {
-        if (r[0].exists && r[0].data().whatsappNumber) site.whatsappNumber = String(r[0].data().whatsappNumber);
         var list = r[1].docs.map(function (d) { return d.data(); });
         if (list.length) site.products = list;
         return site;
